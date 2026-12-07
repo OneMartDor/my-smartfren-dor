@@ -5,7 +5,7 @@ pkg install python wget -y
 ```
 
 ```
-wget https://raw.githubusercontent.com/AbahJoyChisom/Smart-abahdor/main/sf.py
+wget https://raw.githubusercontent.com/OneMartDor/my-smartfren-dor/main/sf.py
 ```
 
 ```
