@@ -11,7 +11,7 @@ wget https://raw.githubusercontent.com/OneMartDor/my-smartfren-dor/main/sf.py
 ```
 pip install requests
 ```
-#RUN BUAT HAPUS FILE SEBELUM
+# RUN BUAT HAPUS FILE SEBELUM
 ```
 rm sf.py
 ```
