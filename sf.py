@@ -2264,7 +2264,7 @@ def _screen_head():
     print()
     for line in BANNER:
         print("  " + Cy(line))
-    print("  " + Dm("mysf cli") + Dm("  ·  ") + Dm("powered by @enzlupi · 2027"))
+    print("  " + Dm("mysf cli") + Dm("  ·  ") + Dm("powered by @XLSMARTLC · 2027"))
     print()
     s = sess()
     mdn = s.get("mdn") or "-"
