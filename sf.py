@@ -40,7 +40,6 @@ PROMO_CODES = [
     "UNL45K28D5G_CLM",
     "UNLSSH28D",
     "UNL50K28D5G_CLM",
-    "UNL100RB",
 ]
 
 
