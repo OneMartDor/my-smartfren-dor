@@ -8,7 +8,7 @@
   ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝
 
    mysf cli · single file · termux ready
-   powered by @enzlupi · 2027
+   powered by @XLSMARTLC · 2027
 """
 import json, os, re, sys, time, uuid, base64
 from datetime import datetime
@@ -2341,7 +2341,7 @@ def draw():
     print()
     for line in BANNER:
         print("  " + Cy(line))
-    print("  " + Dm("mysf cli") + Dm("  ·  ") + Dm("powered by @enzlupi · 2027"))
+    print("  " + Dm("mysf cli") + Dm("  ·  ") + Dm("powered by @XLSMARTLC · 2027"))
     print()
     if _refresh_note and not ok:
         for ln in _refresh_note.splitlines():
@@ -2396,7 +2396,7 @@ def main():
 
 def _help():
     print()
-    print(B("  mysf cli") + Dm("  ·  powered by @enzlupi · 2027"))
+    print(B("  mysf cli") + Dm("  ·  powered by @XLSMARTLC · 2027"))
     print(Dm("  ──────────────────────────────"))
     print("  %s            menu" % PROG)
     print("  %s status     status akun" % PROG)
