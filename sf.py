@@ -1190,7 +1190,7 @@ def _pkg_list(base, rows0, label, catlabel):
         if sel == "?":
             print()
             print(Dm("  nomor   pilih paket     /teks   cari"))
-            print(Dm("  p / n   halaman         m       beli kode manual"))
+            print(Dm("  p / n   halaman         m       beli Janda manual"))
             print(Dm("  v       cek SKU         a       ganti kategori"))
             print(Dm("  x       keluar"))
             _pause()
@@ -1201,7 +1201,7 @@ def _pkg_list(base, rows0, label, catlabel):
                 _pause()
             return ok
         if sel == "v":
-            c = input("  kode yang mau dicek: ").strip().upper()
+            c = input("  Janda yang mau dicek: ").strip().upper()
             if not c:
                 continue
             v = input("  harga (Rp): ").strip()
@@ -1568,8 +1568,8 @@ def _rupiah(v):
 
 def manual_code(pre_code="", pre_price=0):
     _screen_head()
-    print("  " + B("KODE MANUAL"))
-    print(Dm("  masukin kode — langsung tampil nama paket, keterangan, harga"))
+    print("  " + B("JANDA MANUAL"))
+    print(Dm("  masukin janda — langsung tampil nama paket, keterangan, harga"))
     print()
     c = (pre_code or "").strip().upper()
     if c and not _valid_code(c):
@@ -1577,7 +1577,7 @@ def manual_code(pre_code="", pre_price=0):
         return False
     while not c:
         try:
-            c = input("  kode paket: ").strip().upper()
+            c = input("  janda paket: ").strip().upper()
         except (EOFError, KeyboardInterrupt):
             return None
         if c and not _valid_code(c):
@@ -1675,10 +1675,10 @@ def manual_code(pre_code="", pre_price=0):
             return False
         fav = jload(FAVS, [])
         if any(((f.get("code") or "").upper() == c) or (oid and f.get("oid") == oid) for f in fav):
-            print(Dm("  kode itu sudah ada di favorit"))
+            print(Dm("  janda itu sudah ada di favorit"))
             return False
         fav.append({"oid": oid, "code": "" if oid else c, "price": int(price),
-                    "name": name or "kode manual", "validity": validity or "",
+                    "name": name or "janda manual", "validity": validity or "",
                     "pay": "", "category": "manual" if not oid else "promo"})
         jsave(FAVS, fav)
         print(Gh("  ✓ masuk favorit") + Dm(" · ••••"))
@@ -2111,11 +2111,11 @@ def favorites():
                         "name": p["name"], "validity": p.get("validity") or "",
                         "pay": p.get("pay") or "",
                         "category": p.get("category") or "promo"})
-            jsave(FAVS, fav)          # kode promo nggak ikut disimpan
+            jsave(FAVS, fav)          # janda promo nggak ikut disimpan
             print(Gh("  ✓ ditambah") + Dm(" · " + (p["name"] or "")[:28]))
             _pause()
         elif c == "k":
-            code = input("  kode yang dicari: ").strip().upper()
+            code = input("  janda yang dicari: ").strip().upper()
             if not code:
                 continue
             if not _valid_code(code):
@@ -2162,7 +2162,7 @@ def favorites():
             elif _CAT.get("err"):
                 print(Y("  ⚠ katalog server nggak kejawab") + Dm(" — lanjut input harga manual kalau tahu"))
             print()
-            print("  " + B("KODE ") + Cy("••••"))
+            print("  " + B("JANDA ") + Cy("••••"))
             print(Dm("  " + "─" * 52))
             print("  %-10s %s" % ("paket", name or Rd("(nggak ketemu)")))
             if ket and ket != name:
@@ -2186,19 +2186,19 @@ def favorites():
                 print("  %-10s %s" % ("promo", promo_tag))
             print("  %-10s %s" % ("sumber", src or Rd("nggak ada di katalog/promo")))
             print(Dm("  " + "─" * 52))
-            print("   1  Tambah ke favorit")
-            print("   0  Kembali")
+            print("   1  Tambah ke favorit Janda")
+            print("   0  Kembali Janda")
             a = input("  pilih › ").strip().lower()
             if a != "1":
                 print(Dm("  batal"))
                 _pause()
                 continue
             if any(((f.get("code") or "").upper() == code) or (oid and f.get("oid") == oid) for f in fav):
-                print(Dm("  kode itu sudah ada di favorit"))
+                print(Dm("  janda itu sudah ada di favorit"))
                 _pause()
                 continue
             fav.append({"oid": oid, "code": "" if oid else code, "price": price,
-                        "name": name or "kode manual", "validity": validity,
+                        "name": name or "janda manual", "validity": validity,
                         "pay": "", "category": "manual" if not oid else "promo"})
             jsave(FAVS, fav)
             print(Gh("  ✓ masuk favorit") + Dm(" · ••••"))
@@ -2354,10 +2354,10 @@ def draw():
     print("  " + Dm("%-9s" % "jaringan") + net)
     print("  " + Dm("%-9s" % "sesi") + Dm(left))
     print(Dm("  " + "─" * (W + 2)))
-    print("   %-2s %-18s %-2s %s" % ("1", "Akun", "4", "Favorit"))
-    print("   %-2s %-18s %-2s %s" % ("2", "Cek kuota", "5", "Riwayat"))
-    print("   %-2s %-18s %-2s %s" % ("3", "Daftar paket", "6", "Poin"))
-    print("   %-2s %-18s %-2s %s" % ("7", "Kode manual", "0", "Keluar"))
+    print("   %-2s %-18s %-2s %s" % ("1", "Ganti Akun Janda", "4", "Janda Muda"))
+    print("   %-2s %-18s %-2s %s" % ("2", "Cek kuota Janda", "5", "Riwayat Janda"))
+    print("   %-2s %-18s %-2s %s" % ("3", "Daftar paket Janda", "6", "Poin Janda"))
+    print("   %-2s %-18s %-2s %s" % ("7", "Janda manual", "0", "Keluar Janda"))
     print(Dm("  " + "─" * (W + 2)))
 
 
@@ -2403,10 +2403,10 @@ def _help():
     print("  %s kuota      cek kuota" % PROG)
     print("  %s paket      daftar paket" % PROG)
     print("  %s poin       smartpoin" % PROG)
-    print("  %s kode KODE [harga]       beli pakai kode manual" % PROG)
+    print("  %s kode KODE [harga]       beli pakai janda manual" % PROG)
     print("  %s harga KODE [KODE2 ...]   harga asli dari server" % PROG)
     print("  %s probe KODE 20000 35000   tes beberapa harga" % PROG)
-    print("  %s scan 20000 KODE1 KODE2   tes banyak kode sekaligus" % PROG)
+    print("  %s scan 20000 KODE1 KODE2   tes banyak janda sekaligus" % PROG)
     print()
 
 
@@ -2454,7 +2454,7 @@ if __name__ == "__main__":
                 scan_codes(int(a[1]), a[2:])
             else:
                 print(Rd("  sesi mati — login dulu (%s)" % PROG))
-        elif a and a[0] in ("kode", "manual", "m"):
+        elif a and a[0] in ("janda", "manual", "m"):
             code = a[1].upper() if len(a) > 1 else ""
             harga = int(a[2]) if len(a) > 2 and a[2].isdigit() else 0
             if ensure():
@@ -2463,7 +2463,7 @@ if __name__ == "__main__":
                 print(Rd("  sesi mati — login dulu (%s)" % PROG))
         elif a and a[0] in ("sync", "sinkron", "codes"):
             print()
-            print("  " + B("SINKRON KODE"))
+            print("  " + B("SINKRON JANDA"))
             n = codes_sync(force=True, quiet=False)
             ids = {str(p.get("id") or "") for p in cloud_promos()}
             print()
