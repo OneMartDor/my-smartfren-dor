@@ -1131,7 +1131,7 @@ def show_packages():
         opts = [x for x in opts if x[2] > 0]
         for i, (k, lab, cnt) in enumerate(opts, 1):
             print("   %d  %-28s %s" % (i, B(lab), Dm("(%d)" % cnt)))
-        print(Dm("  pilih nomor · x kembali"))
+        print(Dm("  pilih nomor · x kembali janda"))
         sel = input("  › ").strip().lower()
         if sel in ("x", "q", "0", ""):
             return
@@ -1170,7 +1170,7 @@ def _pkg_list(base, rows0, label, catlabel):
         print()
         print("  " + Dm(lab2 + "  ·  %d paket" % len(rows)))
         _table(rows, page)
-        print(Dm("  pilih nomor · a kategori · x kembali · ? bantuan"))
+        print(Dm("  pilih nomor · a kategori · x kembali janda · ? bantuan"))
         sel = input("  › ").strip().lower()
 
         if sel in ("x", "q", ""):
@@ -1994,7 +1994,7 @@ def poin_menu():
             _pause()
             return
         print()
-        print("  " + kt("nomor", 7) + ("%-16s" % "klaim") + kt("0", 7) + "kembali")
+        print("  " + kt("nomor", 7) + ("%-16s" % "klaim") + kt("0", 7) + "kembali janda")
         c = input("  › ").strip().lower()
         if c in ("", "0", "q", "x"):
             return
@@ -2041,7 +2041,7 @@ def accounts_menu():
         print()
         print("  " + kt("a", 7) + ("%-16s" % "tambah akun") + kt("s", 7) +
               ("pindah" if acts else "-"))
-        print("  " + kt("d", 7) + ("%-16s" % "hapus") + kt("0", 7) + "kembali")
+        print("  " + kt("d", 7) + ("%-16s" % "hapus") + kt("0", 7) + "kembali janda")
         c = input("  › ").strip().lower()
         if c in ("0", "", "x"):
             return
@@ -2081,10 +2081,10 @@ def favorites():
                   (i, "Rp" + format(f.get("price") or 0, ","),
                    (kode or "••••")[:16], (f.get("name") or "")[:24], Dm(src)))
         print()
-        print("  " + kt("a", 7) + ("%-16s" % "tambah promo") + kt("k", 7) + "kode manual")
-        print("  " + kt("b", 7) + ("%-16s" % ("beli" if fav else "-")) +
-              kt("d", 7) + ("hapus" if fav else "-"))
-        print("  " + kt("0", 7) + "kembali")
+        print("  " + kt("a", 7) + ("%-16s" % "promo janda") + kt("k", 7) + "janda manual")
+        print("  " + kt("b", 7) + ("%-16s" % ("beli janda" if fav else "-")) +
+              kt("d", 7) + ("hapus janda" if fav else "-"))
+        print("  " + kt("0", 7) + "kembali janda")
         c = input("  › ").strip().lower()
         if c in ("0", "", "x"):
             return
@@ -2356,7 +2356,7 @@ def draw():
     print(Dm("  " + "─" * (W + 2)))
     print("   %-2s %-18s %-2s %s" % ("1", "Ganti Akun Janda", "4", "Janda Muda"))
     print("   %-2s %-18s %-2s %s" % ("2", "Cek kuota Janda", "5", "Riwayat Janda"))
-    print("   %-2s %-18s %-2s %s" % ("3", "Daftar paket Janda", "6", "Poin Janda"))
+    print("   %-2s %-18s %-2s %s" % ("3", "Daftar Janda", "6", "Poin Janda"))
     print("   %-2s %-18s %-2s %s" % ("7", "Janda manual", "0", "Keluar Janda"))
     print(Dm("  " + "─" * (W + 2)))
 
