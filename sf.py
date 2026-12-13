@@ -1234,7 +1234,7 @@ def _probe_once(code, price, _retried=False):
     try:
         _, j = req("POST", PURCHASE + "/buy-package-by-balance?buyPackageByBalance",
                    {"id": str(int(time.time() * 1000)), "jsonrpc": "2.0",
-                    "method": "buyPackageByBalance",
+                    "method": "getPaymentStatusDetail",
                     "params": [s, "", "id", "", code, int(price), ""]},
                    {"Authorization": "Session " + s})
     except Exception as e:
