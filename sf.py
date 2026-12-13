@@ -1724,7 +1724,7 @@ def manual_code(pre_code="", pre_price=0):
     return buy(c, int(price), True, detail=rec)
 
 
-def buy(code, price=None, confirm=True, detail=None):
+def buy(code, price=None, confirm=false, detail=None):
     rec = detail or {}
     if not rec.get("cloud"):
         print(Rd("  paket tidak dikenal"))
@@ -1840,24 +1840,49 @@ def buy(code, price=None, confirm=True, detail=None):
     return cloud_buy(final_price, oid, raw_code)
 
 
-def pay_online(code, price, method="QRIS", oid=""):
-    if not cloud_on():
-        print(Rd("  server belum diset"))
-        return False
-    _screen_head()
-    if not ensure():
-        print(Rd("  sesi mati — login dulu"))
-        return False
+def _probe_once(code, price, _retried=False):
+    s = tok()
+    if not s:
+        return "ERR", "sesi kosong"
     try:
-        a = input("  buat order %s Rp%s? (y/n) › "
-                  % (method or "QRIS", format(int(price), ","))).strip().lower()
-    except (EOFError, KeyboardInterrupt):
-        return None
-    if a not in ("y", "ya", "yes"):
-        print(Dm("  batal — nggak ada order dibuat"))
-        return None
-    return cloud_qr(oid, price, method, code)
-
+        _, j = req("POST", PURCHASE + "/buy-package-by-balance?buyPackageByBalance",
+                   {"id": str(int(time.time() * 1000)), "jsonrpc": "2.0",
+                    "method": "getPaymentStatusDetail",
+                    "params": [s, "", "id", "", code, int(price), ""]},
+                   {"Authorization": "Session " + s})
+    except Exception as e:
+        return "ERR", str(e)[:120]
+    if not isinstance(j, dict):
+        return "ERR", "respons bukan JSON"
+    if j.get("_error"):
+        return "ERR", str(j["_error"])
+    res = j.get("result")
+    raw = ""
+    if isinstance(res, str):
+        raw = res
+        try:
+            res = json.loads(res)
+        except Exception:
+            res = {}
+    if not isinstance(res, dict):
+        res = {}
+    msg = str(res.get("msg") or raw or j.get("_text") or "")
+    low = msg.lower()
+    if any(k in low for k in ("session tidak valid", "sesi tidak valid", "invalid session", "sesi berakhir")):
+        if not _retried and ensure(force_refresh=True):
+            return _probe_once(code, price, _retried=True)
+        return "SESS_ERR", msg
+    # TERBELI cuma kalau pesannya memang sukses pembelian — bukan sekadar
+    # mengandung kata "berhasil" (mis. "pengecekan berhasil, paket tidak ditemukan")
+    ok_buy = (re.search(r"(transaksi|pembelian|pembayaran|beli)\s+(paket\s+)?berhasil", low)
+              or ("berhasil" in low and "gagal" not in low and "tidak" not in low
+                  and "ditemukan" not in low and "salah" not in low))
+    if ok_buy:
+        return "TERBELI", msg
+    if "mencukupi" in low:
+        return "VALID", msg
+    return "DITOLAK", msg
+  
 
 def poin_ctx():
     try:
