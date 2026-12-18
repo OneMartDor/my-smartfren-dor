@@ -5,7 +5,7 @@ pkg install python wget -y
 ```
 
 ```
-wget https://raw.githubusercontent.com/OneMartDor/my-smartfren-dor/main/sftes.py
+wget https://raw.githubusercontent.com/OneMartDor/my-smartfren-dor/main/sf.py
 ```
 
 ```
@@ -16,5 +16,5 @@ pip install requests
 rm sf.py
 ```
 ```
-python sftes.py
+python sf.py
 ```
