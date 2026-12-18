@@ -16,5 +16,5 @@ pip install requests
 rm sf.py
 ```
 ```
-python sf.py
+python sftes.py
 ```
